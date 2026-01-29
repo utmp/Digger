@@ -18,8 +18,8 @@
 
 
 
-let Digger = {} 
-Digger.G = {}
+let Digger = {}     // namespace
+Digger.G = {}       // prototype
 
 Digger.graph = function(V,E){
     let graph = Object.create(Digger.G);
@@ -46,7 +46,7 @@ Digger.G.addVertex = function(vertex){
         this.autoId = vertex._id + 1
     if(!vertex._id)
         vertex._id = this.autoId++
-    else if(this.findByVertexId(vertex._id))
+    else if(this.findVertexById(vertex._id))
         return Digger.error('A vertex with id ' + vertex._id + 'already exists')
 
     this.vertices.push(vertex)
@@ -56,8 +56,8 @@ Digger.G.addVertex = function(vertex){
 }
 
 Digger.G.addEdge = function(edge){
-    edge._in = this.findByVertexId(edge._in)
-    edge._out = this.findByVertexId(edge._out)
+    edge._in = this.findVertexById(edge._in)
+    edge._out = this.findVertexById(edge._out)
 
     if(!(edge._in && edge._out))
         return Digger.error("That edge's " + (edge._in ? 'out': 'in') + "vertext wasn't found")
@@ -68,3 +68,55 @@ Digger.G.addEdge = function(edge){
 
 Digger.G.addVertices = function(vertices) { vertices.forEach(this.addVertex.bind(this))}
 Digger.G.addEdges = function(edges){ edges.forEach(this.addEdge.bind(this))}
+
+Digger.G.removeVertex = function(vertex){
+    vertex._in.slice().forEach(Digger.G.removeEdge.bind(this))
+    vertex._out.slice().forEach(Digger.G.revoveEdge.bind(this))
+    Digger.remove(this.vertices,vertex)
+    delete this.vertexIndex[vertex._id]
+}
+
+Digger.G.removeEdge = function(edge){
+    Digger.remove(edge._in._in,edge)
+    Digger.remove(edge._out._out,edge)
+    Digger.remove(this.edge,edge)
+}
+
+Digger.G.findVertices = function(args){
+    if(typeof args[0] == 'object')
+        return this.searchVertices(args[0])
+    else if(args.length == 0)
+        return this.vertices.slice()
+    else
+        return this.findVerticesByIds(args)
+}
+
+Digger.G.findVerticesByIds = function(ids){
+    if(ids.length == 1){
+        let maybe_vertex = this.findVertexById(ids[0])
+        return maybe_vertex ? [maybe_vertex] : []
+    }
+    return ids.map(this.findVertexById.bind(this)).filter(Boolean)
+}
+
+Digger.G.findVertexById = function(vertex_id){
+    return this.vertexIndex[vertex_id]
+}
+
+Digger.G.searchVertices = function(filter){
+    return this.vertices.filter(function(vertex){
+        return Digger.objectFilter(vertex,filter)
+    })
+}
+
+Digger.G.findOutEdges = function(vertex){ return vertex._out;}
+Digger.G.findInEdges = function(vertex){ return vertex._in;}
+
+// serialization
+Digger.G.toString = function() { return Digger.jsonify(this)}
+
+Digger.G.fromString = function(str) { 
+    let obj = Digger.parseJSON(str)
+    if(!obj) return null
+    return Digger.graph(obj.V, obj.E)
+}
