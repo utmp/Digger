@@ -1,4 +1,5 @@
-# database
+# Database
+This project was created for the **build-your-own-x** challenge.
 
 To install dependencies:
 
@@ -9,7 +10,7 @@ bun install
 To run:
 
 ```bash
-bun run index.js
+bun run start
 ```
 
 This project was created using `bun init` in bun v1.2.8. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.

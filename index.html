@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digger - Graph Database Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">
+                <svg height="200px" width="200px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" fill="#ffffff"
+                    stroke="#ffffff">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path style="fill:#414444;"
+                            d="M287.511,114.517c-1.621,2.219-2.048,5.035-1.195,7.68l4.779,14.336h-78.763l4.864-14.336 c0.853-2.731,0.341-5.632-1.365-7.851c-1.707-2.304-4.181-3.584-7.168-3.413c-68.864,3.584-103.083,19.712-134.144,46.507 l-17.92-29.952C72.812,97.707,143.041,73.899,208.663,76.8c2.901,0.085,5.547-1.109,7.168-3.413c1.707-2.219,2.219-5.12,1.365-7.851 L212.332,51.2h78.763l-4.779,14.336c-0.853,2.645-0.427,5.461,1.195,7.765c1.536,2.219,4.181,3.499,6.912,3.499 c53.077,0,102.144,23.296,136.789,49.579c-44.032-9.728-102.571-15.445-136.789-15.445 C291.692,110.933,289.047,112.299,287.511,114.517z">
+                        </path>
+                        <g>
+                            <path style="fill:#414444;"
+                                d="M274.967,494.933h-46.421l5.888-23.552c0.171-0.683,0.256-1.365,0.256-2.048V153.6h34.133v315.733 c0,0.683,0.085,1.365,0.256,2.048L274.967,494.933z">
+                            </path>
+                            <polygon style="fill:#414444;"
+                                points="274.967,17.067 270.7,34.133 232.812,34.133 228.545,17.067 "></polygon>
+                        </g>
+                        <path style="fill:#414444;"
+                            d="M260.289,162.133v315.733c0,0.683,0.085,1.365,0.256,2.048l3.755,15.019h10.667l-5.888-23.552 c-0.171-0.683-0.256-1.365-0.256-2.048V153.6h-34.133v8.533H260.289z">
+                        </path>
+                        <g>
+                            <path style="fill:#414444;"
+                                d="M215.831,114.347c0.29,0.375,0.503,0.802,0.717,1.22l0.649-1.903 c0.853-2.731,0.341-5.632-1.365-7.851c-1.707-2.304-4.181-3.584-7.168-3.413c-68.864,3.584-100.156,17.229-131.217,44.023 l-16.034-26.18c-0.964,1.34-4.07,5.879-4.813,7.245l17.92,29.952c31.061-26.795,65.28-42.923,134.144-46.507 C211.649,110.763,214.124,112.043,215.831,114.347z">
+                            </path>
+                            <path style="fill:#414444;"
+                                d="M294.423,102.4c-2.731,0-5.376,1.365-6.912,3.584c-1.621,2.219-2.048,5.035-1.195,7.68l0.691,2.074 c0.205-0.393,0.239-0.853,0.503-1.22c1.536-2.219,4.181-3.584,6.912-3.584c34.219,0,92.757,5.717,136.789,15.445 c-5.419-4.113-11.238-8.141-17.331-12.023C372.759,106.761,324.315,102.4,294.423,102.4z">
+                            </path>
+                        </g>
+                        <path
+                            d="M471.233,139.179c-32.853-34.731-94.891-75.008-165.12-79.104l4.949-14.677c0.853-2.645,0.427-5.461-1.195-7.68 c-1.621-2.219-4.181-3.584-6.912-3.584h-14.677l5.888-23.552c0.597-2.56,0-5.205-1.536-7.253C291.009,1.195,288.449,0,285.889,0 h-68.267c-2.645,0-5.12,1.195-6.741,3.328c-1.621,2.048-2.219,4.693-1.536,7.253l5.888,23.552h-14.677 c-2.731,0-5.376,1.365-6.912,3.584c-1.621,2.219-2.048,5.035-1.195,7.68l4.693,14.08C124.012,59.563,53.271,88.235,39.02,124.928 c-1.024,2.475-0.768,5.205,0.597,7.509l25.6,42.667c1.28,2.133,3.584,3.669,6.144,4.011c0.341,0.085,0.768,0.085,1.195,0.085 c2.133,0,4.181-0.768,5.803-2.304c24.832-23.04,51.2-42.581,118.613-48.043l-4.523,13.483c-0.853,2.645-0.427,5.461,1.195,7.765 c1.536,2.219,4.181,3.499,6.912,3.499h17.067v314.709l-8.277,33.109c-0.683,2.56-0.085,5.205,1.536,7.339 c1.621,2.048,4.096,3.243,6.741,3.243h68.267c2.56,0,5.12-1.195,6.741-3.243c1.536-2.133,2.133-4.779,1.536-7.339l-8.277-33.109 V153.6h17.067c2.731,0,5.291-1.28,6.912-3.499c1.621-2.304,2.048-5.12,1.195-7.765l-4.779-14.08 c45.568,1.451,121.003,10.752,155.563,24.747c3.669,1.451,8.021,0.171,10.24-3.157C474.391,146.603,474.049,142.08,471.233,139.179z M274.967,17.067L270.7,34.133h-37.888l-4.267-17.067H274.967z M228.545,494.933l5.888-23.552c0.171-0.683,0.256-1.365,0.256-2.048 V153.6h34.133v315.733c0,0.683,0.085,1.365,0.256,2.048l5.888,23.552H228.545z M294.423,110.933c-2.731,0-5.376,1.365-6.912,3.584 c-1.621,2.219-2.048,5.035-1.195,7.68l4.779,14.336h-78.763l4.864-14.336c0.853-2.731,0.341-5.632-1.365-7.851 c-1.707-2.304-4.181-3.584-7.168-3.413c-68.864,3.584-103.083,19.712-134.144,46.507l-17.92-29.952 C72.812,97.707,143.041,73.899,208.663,76.8c2.901,0.085,5.547-1.109,7.168-3.413c1.707-2.219,2.219-5.12,1.365-7.851L212.332,51.2 h78.763l-4.779,14.336c-0.853,2.645-0.427,5.461,1.195,7.765c1.536,2.219,4.181,3.499,6.912,3.499 c53.077,0,102.144,23.296,136.789,49.579C387.18,116.651,328.641,110.933,294.423,110.933z">
+                        </path>
+                    </g>
+                </svg>
+            </span>
+            <div>
+                <h1>DIGGER</h1>
+                <span>In-Memory Graph Database</span>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value" id="vertexCount">0</div>
+                <div class="stat-label">Vertices</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="edgeCount">0</div>
+                <div class="stat-label">Edges</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Left Panel: Add Data -->
+        <div class="panel">
+            <div class="tabs">
+                <button class="tab active" data-tab="vertex">Add Vertex</button>
+                <button class="tab" data-tab="edge">Add Edge</button>
+            </div>
+
+            <!-- Add Vertex Form -->
+            <div class="tab-content active" id="vertexTab">
+                <div class="form-group">
+                    <label>Vertex Name</label>
+                    <input type="text" id="vertexName" placeholder="e.g., Alice, Server1, Product">
+                </div>
+                <div class="form-group">
+                    <label>Properties (JSON)</label>
+                    <textarea id="vertexProps" placeholder='{"age": 30, "city": "NYC"}'></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="addVertex()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="16" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                    </svg>
+                    Add Vertex
+                </button>
+            </div>
+
+            <!-- Add Edge Form -->
+            <div class="tab-content" id="edgeTab">
+                <div class="form-group">
+                    <label>From Vertex</label>
+                    <select id="edgeFrom">
+                        <option value="">Select source vertex...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>To Vertex</label>
+                    <select id="edgeTo">
+                        <option value="">Select target vertex...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Edge Label</label>
+                    <input type="text" id="edgeLabel" placeholder="e.g., knows, connects, parent_of">
+                </div>
+                <button class="btn btn-primary" onclick="addEdge()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    Add Edge
+                </button>
+            </div>
+
+            <!-- Query Section -->
+            <div class="query-section">
+                <div class="panel-title">Query Engine</div>
+                <div class="form-group">
+                    <label>Gremlin Query</label>
+                    <textarea id="queryInput" placeholder="g.v(1).out().run()"></textarea>
+                </div>
+                <button class="btn btn-secondary" onclick="runQuery()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Execute Query
+                </button>
+                <div class="query-result" id="queryResult">
+                    // Results will appear here
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-danger" onclick="clearGraph()">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                    Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Center: Graph Visualization -->
+        <div class="graph-container">
+            <canvas id="graphCanvas"></canvas>
+            <div class="tooltip" id="tooltip"></div>
+        </div>
+
+        <!-- Right Panel: Data Browser -->
+        <div class="panel">
+            <div class="panel-title">Vertices</div>
+            <div class="item-list" id="vertexList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </div>
+                    <p>No vertices yet.<br>Add your first vertex!</p>
+                </div>
+            </div>
+
+            <div class="panel-title" style="margin-top: 2rem;">Edges</div>
+            <div class="item-list" id="edgeList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                    </div>
+                    <p>No edges yet.<br>Connect some vertices!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="digger.js"></script>
+    <script>
+        // Initialize graph
+        let g = Digger.graph();
+        let selectedVertex = null;
+        let draggingVertex = null;
+        let vertexPositions = {};
+        let offset = { x: 0, y: 0 };
+
+        // Canvas setup
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+        const tooltip = document.getElementById('tooltip');
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            render();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + 'Tab').classList.add('active');
+            });
+        });
+
+        // Notification system
+        function notify(message, type = 'success') {
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // Add Vertex
+        function addVertex() {
+            const name = document.getElementById('vertexName').value.trim();
+            const propsStr = document.getElementById('vertexProps').value.trim();
+
+            if (!name) {
+                notify('Please enter a vertex name', 'error');
+                return;
+            }
+
+            let props = { name };
+            if (propsStr) {
+                try {
+                    props = { ...JSON.parse(propsStr), name };
+                } catch (e) {
+                    notify('Invalid JSON properties', 'error');
+                    return;
+                }
+            }
+
+            const id = g.addVertex(props);
+
+            // Random position
+            vertexPositions[id] = {
+                x: 100 + Math.random() * (canvas.width - 200),
+                y: 100 + Math.random() * (canvas.height - 200)
+            };
+
+            document.getElementById('vertexName').value = '';
+            document.getElementById('vertexProps').value = '';
+
+            notify(`Vertex #${id} "${name}" added!`);
+            updateUI();
+        }
+
+        // Add Edge
+        function addEdge() {
+            const from = parseInt(document.getElementById('edgeFrom').value);
+            const to = parseInt(document.getElementById('edgeTo').value);
+            const label = document.getElementById('edgeLabel').value.trim() || 'connects';
+
+            if (isNaN(from) || isNaN(to)) {
+                notify('Please select both vertices', 'error');
+                return;
+            }
+
+            if (from === to) {
+                notify('Cannot connect vertex to itself', 'error');
+                return;
+            }
+
+            g.addEdge({ _out: from, _in: to, _label: label });
+            document.getElementById('edgeLabel').value = '';
+
+            notify(`Edge "${label}" added!`);
+            updateUI();
+        }
+
+        // Run Query
+        function runQuery() {
+            const queryStr = document.getElementById('queryInput').value.trim();
+            if (!queryStr) {
+                notify('Please enter a query', 'error');
+                return;
+            }
+
+            try {
+                const result = eval(queryStr);
+                document.getElementById('queryResult').textContent =
+                    JSON.stringify(result, Digger.cleanVertex, 2);
+            } catch (e) {
+                document.getElementById('queryResult').textContent = `Error: ${e.message}`;
+            }
+        }
+
+        // Clear Graph
+        function clearGraph() {
+            if (confirm('Are you sure you want to clear all data?')) {
+                g = Digger.graph();
+                vertexPositions = {};
+                selectedVertex = null;
+                notify('Graph cleared!');
+                updateUI();
+            }
+        }
+
+        // Delete Vertex
+        function deleteVertex(id) {
+            const vertex = g.findVertexById(id);
+            if (vertex) {
+                g.removeVertex(vertex);
+                delete vertexPositions[id];
+                notify(`Vertex #${id} deleted!`);
+                updateUI();
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            // Update stats
+            document.getElementById('vertexCount').textContent = g.vertices.length;
+            document.getElementById('edgeCount').textContent = g.edges.length;
+
+            // Update vertex list
+            const vertexList = document.getElementById('vertexList');
+            if (g.vertices.length === 0) {
+                vertexList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <p>No vertices yet.<br>Add your first vertex!</p>
+                    </div>`;
+            } else {
+                vertexList.innerHTML = g.vertices.map(v => {
+                    const props = Object.keys(v)
+                        .filter(k => !k.startsWith('_') && k !== 'name')
+                        .map(k => `${k}: ${JSON.stringify(v[k])}`)
+                        .join(', ');
+                    return `
+                        <div class="item-card ${selectedVertex === v._id ? 'selected' : ''}" 
+                             onclick="selectVertex(${v._id})">
+                            <div class="item-header">
+                                <div>
+                                    <span class="item-id">${v._id}</span>
+                                    <span class="item-name">${v.name || 'unnamed'}</span>
+                                </div>
+                                <button class="delete-btn" onclick="event.stopPropagation(); deleteVertex(${v._id})">✕</button>
+                            </div>
+                            <div class="item-props">${props || 'No properties'}</div>
+                        </div>`;
+                }).join('');
+            }
+
+            // Update edge list
+            const edgeList = document.getElementById('edgeList');
+            if (g.edges.length === 0) {
+                edgeList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <svg class="icon-lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </div>
+                        <p>No edges yet.<br>Connect some vertices!</p>
+                    </div>`;
+            } else {
+                edgeList.innerHTML = g.edges.map(e => `
+                    <div class="item-card">
+                        <div class="item-header">
+                            <div>
+                                <span class="item-id">${e._out._id}</span>
+                                <span class="item-name">${e._out.name || 'unnamed'}</span>
+                            </div>
+                        </div>
+                        <div class="item-props">
+                            <span class="edge-arrow">─[ ${e._label} ]→</span>
+                            <span class="item-id" style="margin-left: 0.5rem;">${e._in._id}</span>
+                            ${e._in.name || 'unnamed'}
+                        </div>
+                    </div>`).join('');
+            }
+
+            // Update edge dropdowns
+            const options = g.vertices.map(v =>
+                `<option value="${v._id}">#${v._id} ${v.name || 'unnamed'}</option>`
+            ).join('');
+            document.getElementById('edgeFrom').innerHTML =
+                '<option value="">Select source vertex...</option>' + options;
+            document.getElementById('edgeTo').innerHTML =
+                '<option value="">Select target vertex...</option>' + options;
+
+            render();
+        }
+
+        // Select vertex
+        function selectVertex(id) {
+            selectedVertex = selectedVertex === id ? null : id;
+            updateUI();
+        }
+
+        // Render graph
+        function render() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw edges
+            g.edges.forEach(edge => {
+                const from = vertexPositions[edge._out._id];
+                const to = vertexPositions[edge._in._id];
+                if (from && to) {
+                    drawEdge(from, to, edge._label);
+                }
+            });
+
+            // Draw vertices
+            g.vertices.forEach(v => {
+                const pos = vertexPositions[v._id];
+                if (pos) {
+                    drawVertex(pos.x, pos.y, v);
+                }
+            });
+        }
+
+        function drawVertex(x, y, vertex) {
+            const isSelected = selectedVertex === vertex._id;
+            const isHovered = hoveredVertex === vertex._id;
+            const radius = 30;
+
+            // Subtle glow on hover/select
+            if (isHovered || isSelected) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius + 6, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(123, 44, 191, 0.2)';
+                ctx.fill();
+            }
+
+            // Main circle - clean gradient
+            const nodeGradient = ctx.createLinearGradient(x - radius, y - radius, x + radius, y + radius);
+            nodeGradient.addColorStop(0, '#9333ea');
+            nodeGradient.addColorStop(1, '#4f46e5');
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = nodeGradient;
+            ctx.fill();
+
+            // Border
+            ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = isSelected ? 2 : 1;
+            ctx.stroke();
+
+            // ID text
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 14px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(vertex._id, x, y);
+
+            // Hint content line on hover (like example.html)
+            if (isHovered && vertex.name) {
+                const lineLength = 80;
+                const lineAngle = -Math.PI / 4; // 45 degrees up-right
+
+                const lineEndX = x + radius + Math.cos(lineAngle) * lineLength;
+                const lineEndY = y + Math.sin(lineAngle) * lineLength;
+
+                // Diagonal line
+                ctx.beginPath();
+                ctx.moveTo(x + radius * 0.7, y - radius * 0.7);
+                ctx.lineTo(lineEndX, lineEndY);
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Horizontal line
+                ctx.beginPath();
+                ctx.moveTo(lineEndX, lineEndY);
+                ctx.lineTo(lineEndX + 100, lineEndY);
+                ctx.stroke();
+
+                // Name text
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '12px system-ui';
+                ctx.textAlign = 'left';
+                ctx.fillText(vertex.name, lineEndX + 10, lineEndY - 10);
+
+                // Properties
+                const props = Object.keys(vertex)
+                    .filter(k => !k.startsWith('_') && k !== 'name')
+                    .map(k => `${k}: ${vertex[k]}`)
+                    .join(', ');
+                if (props) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                    ctx.font = '11px system-ui';
+                    ctx.fillText(props, lineEndX + 10, lineEndY + 8);
+                }
+            } else if (vertex.name) {
+                // Simple name below when not hovered
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.font = '12px system-ui';
+                ctx.textAlign = 'center';
+                ctx.fillText(vertex.name, x, y + radius + 14);
+            }
+        }
+
+        // Track hovered vertex
+        let hoveredVertex = null;
+
+        function drawEdge(from, to, label) {
+            const dx = to.x - from.x;
+            const dy = to.y - from.y;
+            const angle = Math.atan2(dy, dx);
+            const radius = 30;
+
+            const startX = from.x + Math.cos(angle) * radius;
+            const startY = from.y + Math.sin(angle) * radius;
+            const endX = to.x - Math.cos(angle) * (radius + 10);
+            const endY = to.y - Math.sin(angle) * (radius + 10);
+
+            // Line
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.strokeStyle = 'rgba(123, 44, 191, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Arrow
+            const arrowSize = 12;
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.lineTo(
+                endX - arrowSize * Math.cos(angle - Math.PI / 6),
+                endY - arrowSize * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.lineTo(
+                endX - arrowSize * Math.cos(angle + Math.PI / 6),
+                endY - arrowSize * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.closePath();
+            ctx.fillStyle = '#7b2cbf';
+            ctx.fill();
+
+            // Label
+            if (label) {
+                const midX = (from.x + to.x) / 2;
+                const midY = (from.y + to.y) / 2;
+                ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                ctx.font = '11px system-ui';
+                ctx.textAlign = 'center';
+                ctx.fillText(label, midX, midY - 8);
+            }
+        }
+
+        // Mouse interaction for dragging
+        function getVertexAt(x, y) {
+            for (const v of g.vertices) {
+                const pos = vertexPositions[v._id];
+                if (pos) {
+                    const dx = x - pos.x;
+                    const dy = y - pos.y;
+                    if (Math.sqrt(dx * dx + dy * dy) < 30) {
+                        return v._id;
+                    }
+                }
+            }
+            return null;
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const vertexId = getVertexAt(x, y);
+
+            if (vertexId !== null) {
+                draggingVertex = vertexId;
+                offset.x = x - vertexPositions[vertexId].x;
+                offset.y = y - vertexPositions[vertexId].y;
+                canvas.style.cursor = 'grabbing';
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (draggingVertex !== null) {
+                vertexPositions[draggingVertex].x = x - offset.x;
+                vertexPositions[draggingVertex].y = y - offset.y;
+                render();
+            } else {
+                const vertexId = getVertexAt(x, y);
+
+                // Update hovered vertex and re-render if changed
+                if (hoveredVertex !== vertexId) {
+                    hoveredVertex = vertexId;
+                    render();
+                }
+
+                if (vertexId !== null) {
+                    canvas.style.cursor = 'pointer';
+                } else {
+                    canvas.style.cursor = 'grab';
+                }
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => {
+            draggingVertex = null;
+            canvas.style.cursor = 'grab';
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            hoveredVertex = null;
+            render();
+        });
+
+        canvas.addEventListener('click', (e) => {
+            if (draggingVertex === null) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const vertexId = getVertexAt(x, y);
+                if (vertexId !== null) {
+                    selectVertex(vertexId);
+                }
+            }
+        });
+
+        // Initial render
+        updateUI();
+    </script>
+</body>
+
+</html>
